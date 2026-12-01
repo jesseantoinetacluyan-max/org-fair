@@ -1,0 +1,5 @@
+{
+  "CMS": "sanity",
+  "CMS_PROJECT": "YOUR_SANITY_PROJECT_ID",
+  "CMS_DATASET": "production"
+}

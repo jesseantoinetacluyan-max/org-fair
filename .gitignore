@@ -1,0 +1,36 @@
+# Flutter and Dart
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+coverage/
+
+# Unit 8 release secrets: never commit these
+cms.json
+android/key.properties
+*.jks
+*.keystore
+key.properties
+
+# Local CMS configuration and migration outputs
+sanity_studio/project-id.txt
+sanity_studio/studio-url.txt
+sanity_studio/node_modules/
+sanity_studio/dist/
+sanity_studio/.sanity/
+sanity_studio/import/*.ndjson
+strapi_backend/.env
+strapi_backend/.env.*
+strapi_backend/node_modules/
+strapi_backend/.tmp/
+strapi_backend/build/
+strapi_backend/dist/
+strapi_backend/.cache/
+strapi_backend/.strapi/
+
+.env
+.env.*
+android/.kotlin/

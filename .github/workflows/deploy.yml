@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Build the web app
+        env:
+          CMS: ${{ vars.CMS }}
+          CMS_PROJECT: ${{ vars.CMS_PROJECT }}
+          CMS_DATASET: ${{ vars.CMS_DATASET }}
+        run: |
+          if [[ "$CMS" != "sanity" || ! "$CMS_PROJECT" =~ ^[a-z0-9]+$ || "$CMS_DATASET" != "production" ]]; then
+            echo "::error::Set CMS=sanity, CMS_PROJECT to the Sanity project ID, and CMS_DATASET=production."
+            exit 1
+          fi
+          flutter build web --release \
+          --base-href "/${{ github.event.repository.name }}/" \
+          --dart-define="CMS=$CMS" \
+          --dart-define="CMS_PROJECT=$CMS_PROJECT" \
+          --dart-define="CMS_DATASET=$CMS_DATASET"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
